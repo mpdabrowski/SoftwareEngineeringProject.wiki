@@ -1,0 +1,107 @@
+# Strona z przyjęciami produktów
+
+## Działanie
+Strona z przyjęciami produktów ma za zadanie umożliwienie użytkownikowi wprowadzanie nowych produktów do magazynu. 
+1. Użytkownik wybiera z listy dostępnych produktów wprowadzany produkt.
+2. Użytkownik wprowadza ilość produktu jaka ma zostać przyjęta do magazynu.
+3. System wyświetla dostępne półki na których może zostać ulokowany produkt wraz z ilością sztuk które zmieszczą się na półce.
+4. Użytkownik wybiera z listy półki na których chce umieścić produkt.
+5. Użytkownik zapisuje zmiany.
+
+## Api
+
+### Pobieranie uproszczonej listy produktów
+Uproszczona lista produktów zawiera jedynie id oraz nazwę produktów. użytkownik aplikacji może z niej wybrać produkty które chce przyjąć na stan.
+- Endpoint:
+``` /api/product/list/simplified ```
+- Metoda: **GET**
+- Przykładowy request (w requescie nie należy przesyłać danych poza tokenem autoryzacji):
+```json
+{
+    "headers": 
+        {
+            "Authorization": "Bearer 9e07f97e5bb263d11f375b150e93b14252cf6b81"
+        }
+}
+```
+- Przykładowy response:
+```json
+{
+    "id": 1,
+    "name": "Produkt 1"
+},
+{
+    "id": 2,
+    "name": "Produkt 2"
+},
+{
+    "id": 3,
+    "name": "Produkt 3"
+}
+```
+### Pobieranie dostępnych lokalizacji dla wskazanego produktu
+Po wybraniu z listy produktu który ma zostać przyjęty należy pobrać dla niego dostępne półki
+- Endpoint ```/api/shelf/find```
+- Medota **GET**
+- Przykładowy request:
+```json
+{
+    "headers":  {
+        "Authorization": "Bearer 9e07f97e5bb263d11f375b150e93b14252cf6b81"
+        },
+    "productId": 1,
+    "quantity": 57
+}
+```
+- Przykładowy response
+```json
+{
+    {
+        "shelfId": 1,
+        "alley": 1,
+        "column": 1,
+        "shelf": 2,
+        "productId": 1,
+        "quantity": 100
+    }, 
+    {
+        "shelfId": 2,
+        "alley": 1,
+        "column": 1,
+        "shelf": 3,
+        "productId": 1,
+        "quantity": 10
+    },
+    {
+        "shelfId": 3,
+        "alley": 2,
+        "column": 1,
+        "shelf": 1,
+        "productId": 1,
+        "quantity": 3
+    }
+}
+```
+### Wybór lokalizacji dla produktu
+Wybór lokalizacji w których złożone mają zostać przyjęte produkty należy potwierdzić edpytując przeznaczony do tego endpoint:
+- Endpoint: ```/api/shelf/save```
+- Metoda: **PUT**
+- Przykładowy request:
+```json
+{
+    {
+        "shelfId": 1,
+        "productId": 1,
+        "quantity": 100
+    },
+    {
+        "shelfId": 2,
+        "productId": 1,
+        "quantity": 10
+    }
+}
+
+```
+- Endpoint będzie zwracał pusty response
+
+**UWAGA! Wszystkie endpointy w przypadku prawidłowego działania zwrócą response z kodem 200. Należy obsłużyć przypadek w którym endpoint zwraca inny kod!**
