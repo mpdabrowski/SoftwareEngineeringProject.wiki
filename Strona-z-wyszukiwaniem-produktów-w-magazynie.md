@@ -51,7 +51,7 @@ Po wybraniu z listy produktu który ma zostać przyjęty należy pobrać dla nie
     "headers":  {
         "Authorization": "Bearer 9e07f97e5bb263d11f375b150e93b14252cf6b81"
         },
-    "products": {
+    "products": [
         {
             "productId": 1,
             "quantity": 57
@@ -60,12 +60,12 @@ Po wybraniu z listy produktu który ma zostać przyjęty należy pobrać dla nie
             "productId": 2,
             "quantity": 20
         }
-    }
+    ]
 }
 ```
 - Przykładowy response
 ```json
-{
+[
     {
         "shelfId": 1,
         "alley": 1,
@@ -98,7 +98,7 @@ Po wybraniu z listy produktu który ma zostać przyjęty należy pobrać dla nie
         "productId": 1,
         "quantity": 7
     }
-}
+]
 ```
 ### Zatwierdzenie pobrania produktów z półem
 Wybór lokalizacji z których pobrane mają zostać produkty należy potwierdzić edpytując przeznaczony do tego endpoint:
@@ -106,7 +106,7 @@ Wybór lokalizacji z których pobrane mają zostać produkty należy potwierdzi�
 - Metoda: **PUT**
 - Przykładowy request:
 ```json
-{
+[
     {
         "shelfId": 1,
         "productId": 1,
@@ -127,7 +127,7 @@ Wybór lokalizacji z których pobrane mają zostać produkty należy potwierdzi�
         "productId": 1,
         "quantity": 7
     }
-}
+]
 
 ```
 - Endpoint będzie zwracał pusty response
