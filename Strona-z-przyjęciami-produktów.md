@@ -26,6 +26,7 @@ Uproszczona lista produktów zawiera jedynie id oraz nazwę produktów. użytkow
 ```
 - Przykładowy response:
 ```json
+[
 {
     "id": 1,
     "name": "Produkt 1"
@@ -38,6 +39,7 @@ Uproszczona lista produktów zawiera jedynie id oraz nazwę produktów. użytkow
     "id": 3,
     "name": "Produkt 3"
 }
+]
 ```
 ### Pobieranie dostępnych lokalizacji dla wskazanego produktu
 Po wybraniu z listy produktu który ma zostać przyjęty należy pobrać dla niego dostępne półki
@@ -55,7 +57,7 @@ Po wybraniu z listy produktu który ma zostać przyjęty należy pobrać dla nie
 ```
 - Przykładowy response
 ```json
-{
+[
     {
         "shelfId": 1,
         "alley": 1,
@@ -80,7 +82,7 @@ Po wybraniu z listy produktu który ma zostać przyjęty należy pobrać dla nie
         "productId": 1,
         "quantity": 3
     }
-}
+]
 ```
 ### Wybór lokalizacji dla produktu
 Wybór lokalizacji w których złożone mają zostać przyjęte produkty należy potwierdzić edpytując przeznaczony do tego endpoint:
@@ -88,7 +90,7 @@ Wybór lokalizacji w których złożone mają zostać przyjęte produkty należy
 - Metoda: **PUT**
 - Przykładowy request:
 ```json
-{
+[
     {
         "shelfId": 1,
         "productId": 1,
@@ -99,7 +101,7 @@ Wybór lokalizacji w których złożone mają zostać przyjęte produkty należy
         "productId": 1,
         "quantity": 10
     }
-}
+]
 
 ```
 - Endpoint będzie zwracał pusty response
