@@ -106,28 +106,18 @@ Wybór lokalizacji z których pobrane mają zostać produkty należy potwierdzi�
 - Metoda: **PUT**
 - Przykładowy request:
 ```json
-[
-    {
-        "shelfId": 1,
-        "productId": 1,
-        "quantity": 57
-    }, 
-    {
-        "shelfId": 2,
-        "productId": 1,
-        "quantity": 10
-    },
-    {
-        "shelfId": 3,
-        "productId": 1,
-        "quantity": 3
-    },
-    {
-        "shelfId": 3,
-        "productId": 1,
-        "quantity": 7
-    }
-]
+{
+    "products": [
+        {
+            "productId": 31,
+            "quantity": 6
+        },
+        {
+            "productId": 32,
+            "quantity": 11
+        }
+    ]
+}
 
 ```
 - Endpoint będzie zwracał pusty response
