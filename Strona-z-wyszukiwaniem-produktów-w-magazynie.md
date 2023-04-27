@@ -102,8 +102,8 @@ Po wybraniu z listy produktu który ma zostać przyjęty należy pobrać dla nie
 ```
 ### Zatwierdzenie pobrania produktów z półem
 Wybór lokalizacji z których pobrane mają zostać produkty należy potwierdzić edpytując przeznaczony do tego endpoint:
-- Endpoint: ```/api/shelf/save```
-- Metoda: **DELETE**
+- Endpoint: ```/api/shelf/remove```
+- Metoda: **PUT**
 - Przykładowy request:
 ```json
 [
