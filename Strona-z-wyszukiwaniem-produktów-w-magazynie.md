@@ -107,14 +107,14 @@ Wybór lokalizacji z których pobrane mają zostać produkty należy potwierdzi�
 - Przykładowy request:
 ```json
 {
-    "products": [
+    "shelfs": [
+         {
+            "shelfId": 1,
+            "quantity": 1
+        }, 
         {
-            "productId": 31,
-            "quantity": 6
-        },
-        {
-            "productId": 32,
-            "quantity": 11
+            "shelfId": 3,
+            "quantity": 1
         }
     ]
 }
